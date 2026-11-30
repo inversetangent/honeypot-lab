@@ -1,0 +1,8 @@
+<!-- Host: cowrie-sensor (Wazuh agent)
+     Server Path: /var/ossec/etc/ossec.conf (inside <ossec_config>)
+     Purpose: Tells the Wazuh agent to tail Cowrie's JSON log and forward each event to wazuh-manager.
+     Customize: Update <location> if your Cowrie install directory differs from /home/cowrie/honeypot. -->
+<localfile>
+  <log_format>json</log_format>
+  <location>/home/cowrie/honeypot/var/log/cowrie/cowrie.json</location>
+</localfile>

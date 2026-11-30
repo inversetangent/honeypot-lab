@@ -1,0 +1,11 @@
+# Host: cowrie-sensor
+# Server Path: /etc/ufw/before.rules
+# Purpose: Redirects incoming public traffic on standard ports 22 (SSH) and 23 (Telnet)
+#          to Cowrie's unprivileged listener ports (2223 and 2224) inside UFW so rules
+#          persist across reboots without conflicting with UFW.
+# Customize: Place this *nat block at the TOP of /etc/ufw/before.rules, above the *filter section.
+*nat
+:PREROUTING ACCEPT [0:0]
+-A PREROUTING -p tcp --dport 22 -j REDIRECT --to-port 2223
+-A PREROUTING -p tcp --dport 23 -j REDIRECT --to-port 2224
+COMMIT

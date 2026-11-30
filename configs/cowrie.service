@@ -1,0 +1,23 @@
+# Host: cowrie-sensor
+# Server Path: /etc/systemd/system/cowrie.service
+# Purpose: Runs the Cowrie honeypot automatically on boot as the unprivileged 'cowrie' user.
+# Customize: Update User/Group/WorkingDirectory/paths if you installed Cowrie under a different user or directory.
+
+[Unit]
+Description=Cowrie SSH/Telnet Honeypot
+After=network.target
+
+[Service]
+Type=forking
+User=cowrie
+Group=cowrie
+WorkingDirectory=/home/cowrie/honeypot
+Environment=PATH=/home/cowrie/honeypot/venv/bin
+ExecStart=/home/cowrie/honeypot/venv/bin/cowrie start
+ExecStop=/home/cowrie/honeypot/venv/bin/cowrie stop
+PIDFile=/home/cowrie/honeypot/var/run/cowrie.pid
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

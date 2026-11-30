@@ -1,0 +1,9 @@
+<!-- Host: wazuh-manager
+     Server Path: /var/ossec/etc/ossec.conf (inside <global>)
+     Purpose: Writes every received event (not just rule-matched alerts) to
+              /var/ossec/logs/archives/archives.json so raw Cowrie logs can be inspected and indexed.
+     Customize: Leave as-is (ensure these are inside the existing <global> block). -->
+<global>
+  <logall>yes</logall>
+  <logall_json>yes</logall_json>
+</global>

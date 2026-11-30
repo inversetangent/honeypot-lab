@@ -1,0 +1,9 @@
+# Host: Both droplets (cowrie-sensor and wazuh-manager)
+# Server Path: /etc/ssh/sshd_config
+# Purpose: Moves admin SSH off port 22 (so Cowrie can capture port 22 on cowrie-sensor),
+#          disables root login, and enforces SSH key-only authentication.
+# Customize: Leave as-is unless you choose a different admin SSH port than 2222.
+Port 2222
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes

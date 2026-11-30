@@ -1,0 +1,17 @@
+# Host: cowrie-sensor
+# Server Path: /home/cowrie/honeypot/etc/cowrie.cfg
+# Purpose: Minimal overrides applied on top of Cowrie's default cowrie.cfg.dist template.
+#          Copy these sections/settings into /home/cowrie/honeypot/etc/cowrie.cfg (or override
+#          only these lines in the full configs/cowrie.cfg template).
+# Customize: Adjust sensor_name or hostname if you name your sensor/decoy host differently.
+
+[honeypot]
+sensor_name = cowrie-sensor
+hostname = ubuntu-app03
+
+[ssh]
+listen_endpoints = tcp:2223:interface=0.0.0.0
+
+[telnet]
+enabled = true
+listen_endpoints = tcp:2224:interface=0.0.0.0

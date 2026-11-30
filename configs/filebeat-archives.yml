@@ -1,0 +1,11 @@
+# Host: wazuh-manager
+# Server Path: /etc/filebeat/filebeat.yml
+# Purpose: Enables Filebeat's Wazuh archives pipeline so archived events in
+#          /var/ossec/logs/archives/archives.json are shipped to OpenSearch under wazuh-archives-*.
+# Customize: Only change archives.enabled from false to true in the existing filebeat.yml.
+filebeat.modules:
+  - module: wazuh
+    alerts:
+      enabled: true
+    archives:
+      enabled: true
